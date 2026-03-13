@@ -1,70 +1,55 @@
-# Scraper Template (Scrapling)
+# EU Publications Scraper (Premium Edition)
 
-Este proyecto es una plantilla genérica diseñada para realizar web scraping de forma eficiente y segura utilizando la biblioteca `scrapling`. Está configurado por defecto para extraer publicaciones de Eurofound, pero puede adaptarse fácilmente a otros sitios web.
+Este proyecto es un scraper avanzado y robusto diseñado para extraer publicaciones de [data.europa.eu/en/publications/studies](https://data.europa.eu/en/publications/studies). Utiliza la potente biblioteca `scrapling` y ofrece una interfaz moderna y características de sigilo (stealth) para garantizar una recolección de datos fluida y profesional.
 
-## Características
+## Características "Premium"
 
-- **Motor Scrapling**: Utiliza `scrapling` para un scraping rápido y con capacidades de sigilo (stealth).
-- **Modo Adaptativo**: Configurado para ajustarse a diferentes estructuras de página.
-- **Descarga de PDFs**: Incluye lógica para identificar y descargar archivos PDF automáticamente.
-- **Registro de Errores**: Guarda cualquier fallo de descarga o navegación en un archivo CSV (`error_descargas.csv`).
-- **Barra de Progreso**: Utiliza `tqdm` para visualizar el avance del scraping.
-
-## Estructura del Proyecto
-
-- `scraper.py`: El script principal con la lógica de navegación y descarga.
-- `config.py`: Archivo de configuración para URLs, selectores y rutas.
-- `logger.py`: Utilidad para inicializar y escribir en el log de errores.
-- `requirements.txt`: Lista de dependencias del proyecto.
-- `download/`: Carpeta (creada automáticamente) donde se guardan los archivos descargados.
+- **Interfaz Visual Moderna**: Utiliza la biblioteca `rich` para mostrar paneles, barras de progreso dinámicas y resúmenes de estado coloridos en la terminal.
+- **Evasión de Bloqueos (Stealth)**:
+  - **Throttling Humano**: Introduce esperas aleatorias (2-5 segundos) entre descargas para evitar ser detectado como bot.
+  - **Cabeceras Inteligentes**: Emulación de un navegador real (User-Agent, Referer, Accept-Language).
+- **Verificación de Integridad (Magic Bytes)**: No se fía solo de las cabeceras del servidor; verifica el contenido real del archivo buscando la firma `%PDF-` para asegurar que cada descarga sea un documento válido.
+- **Descargas Incrementales**: Comprueba si un archivo ya existe en la carpeta local antes de descargarlo, permitiendo reanudar sesiones o actualizar catálogos de forma instantánea.
+- **Limpieza de Nombres**: Los nombres de los PDFs se limpian automáticamente (unquoting de URL y filtrado de caracteres especiales) para que sean legibles por humanos.
+- **Registro de Errores Preciso**: Guarda fallos reales (errores HTTP o contenido no PDF) en `error_descargas.csv`.
 
 ## Requisitos
 
 - Python 3.7+
-- Dependencias listadas en `requirements.txt`
+- Dependencias principales: `scrapling`, `playwright`, `rich`, `tqdm`.
 
 ## Instalación
 
-1. Clona o copia este repositorio en tu máquina local.
-2. Instala las dependencias necesarias:
-
+1. Instala las dependencias necesarias:
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Instala los navegadores necesarios para Playwright (requerido por scrapling):
-
+2. Instala los navegadores para Playwright (requerido por scrapling):
    ```bash
    playwright install
    ```
 
-## Configuración (`config.py`)
+## Estructura del Proyecto
 
-Puedes adaptar el scraper modificando los siguientes valores en `config.py`:
-
-- **URLs**:
-  - `BASE_URL`: Dominio base del sitio.
-  - `START_URL`: URL donde comienza la extracción (ej. listado de artículos).
-- **Selectores**:
-  - `LIST_LINKS_SELECTOR`: Selector CSS para encontrar los enlaces a las páginas de detalle.
-  - `LINK_FILTER_TEXT`: Filtro de texto opcional para los enlaces encontrados.
-  - `DOWNLOAD_SELECTOR`: Selector para el botón o enlace de descarga en la página de detalle.
-- **Rutas**:
-  - `DOWNLOAD_DIR`: Nombre de la carpeta de descargas.
-  - `ERROR_LOG_FILE`: Nombre del archivo CSV para el registro de errores.
+- `scraper.py`: El corazón del proyecto con la lógica avanzada de navegación, sigilo y descarga.
+- `config.py`: Configuración centralizada de URLs, selectores CSS y parámetros de sigilo.
+- `logger.py`: Gestión del log de errores en CSV.
+- `requirements.txt`: Dependencias del sistema.
+- `download/`: Carpeta (gestionada automáticamente) para los archivos PDFs.
 
 ## Uso
 
-Para ejecutar el scraper, simplemente ejecuta el script principal:
+Simplemente ejecuta el script principal:
 
 ```bash
 python scraper.py
 ```
 
-El script creará la carpeta de descargas si no existe, procesará los enlaces encontrados y descargará los archivos PDF correspondientes.
+El scraper iniciará una sesión con interfaz visual en la terminal, navegará por las páginas de forma automática y gestionará las descargas de forma inteligente.
 
-## Manejo de Errores
+## Registro de Errores
 
-Si durante la ejecución ocurre algún problema (error de conexión, selector no encontrado, fallo en descarga), la información se guardará en `error_descargas.csv` con el siguiente formato:
-- `URL`: La dirección donde ocurrió el error.
-- `Error`: Descripción o mensaje de error capturado.
+Si ocurre algún problema genuino, se registrará en `error_descargas.csv`:
+- `URL`: La dirección del archivo que falló.
+- `Error`: El motivo específico (ej. "HTTP Error Status: 404" o "Non-PDF content received").

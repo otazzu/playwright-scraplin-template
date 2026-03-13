@@ -1,19 +1,17 @@
 # Configuration for the generic scraper
 
 # URLs and Target Information
-BASE_URL = "https://www.eurofound.europa.eu"
-START_URL = "https://www.eurofound.europa.eu/en/publications/all"
+# URLs and Target Information
+BASE_URL = "https://data.europa.eu"
+START_URL = "https://data.europa.eu/en/publications/studies"
 
 # Selectors (To be adapted for other sites)
-# Selector for article links in the list page
-LIST_LINKS_SELECTOR = 'a[href^="/en/publications/all/"]'
-# Text to filter links (e.g., 'Read more') - Set to None if not needed
-LINK_FILTER_TEXT = "Read more"
+# Selector for download links directly in the list cards
+DOWNLOAD_SELECTOR = "a.ecl-link.ecl-file__download"
 
-# Selector for the download button/link in the detail page
-DOWNLOAD_SELECTOR = "button.bg-sky-500:has-text('Download')"
-# Alternative: fallback to direct PDF links
-PDF_FALLBACK_SELECTOR = "a"
+# Selector for the "Next" page button in pagination
+PAGINATION_SELECTOR = "a.ecl-pagination__link[aria-label='Go to next page']"
+
 
 # Paths and Directories
 DOWNLOAD_DIR = "download"
