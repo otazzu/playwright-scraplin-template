@@ -1,4 +1,0 @@
-scrapling
-tqdm
-playwright
-rich

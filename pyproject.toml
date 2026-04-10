@@ -1,0 +1,15 @@
+[project]
+name = "playwright-scraplin-template"
+version = "0.1.0"
+description = "Template para scrapers avanzados con Playwright y Scrapling"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "scrapling",
+    "playwright",
+    "rich",
+    "tqdm",
+]
+
+[tool.uv]
+managed = true
