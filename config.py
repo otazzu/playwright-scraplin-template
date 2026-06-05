@@ -1,16 +1,15 @@
 # Configuration for the generic scraper
 
 # URLs and Target Information
-# URLs and Target Information
-BASE_URL = "https://data.europa.eu"
-START_URL = "https://data.europa.eu/en/publications/studies"
+BASE_URL = "https://example.com"
+START_URL = "https://example.com/list-page"
 
 # Selectors (To be adapted for other sites)
 # Selector for download links directly in the list cards
-DOWNLOAD_SELECTOR = "a.ecl-link.ecl-file__download"
+DOWNLOAD_SELECTOR = "a.download-link-selector"
 
 # Selector for the "Next" page button in pagination
-PAGINATION_SELECTOR = "a.ecl-pagination__link[aria-label='Go to next page']"
+PAGINATION_SELECTOR = "a.next-page-selector"
 
 
 # Paths and Directories

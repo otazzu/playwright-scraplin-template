@@ -1,6 +1,6 @@
-# EU Publications Scraper (Premium Edition)
+# Playwright & Scrapling Scraper Template (Premium)
 
-Este proyecto es un scraper avanzado y robusto diseñado para extraer publicaciones de [data.europa.eu/en/publications/studies](https://data.europa.eu/en/publications/studies). Utiliza la potente biblioteca `scrapling` y ofrece una interfaz moderna y características de sigilo (stealth) para garantizar una recolección de datos fluida y profesional.
+Este proyecto es un template de scraper avanzado y robusto diseñado para ser fácilmente adaptable a cualquier sitio web. Utiliza la potente biblioteca `scrapling` y ofrece una interfaz moderna y características de sigilo (stealth) para garantizar una recolección de datos fluida y profesional.
 
 ## Características "Premium"
 
@@ -15,19 +15,20 @@ Este proyecto es un scraper avanzado y robusto diseñado para extraer publicacio
 
 ## Requisitos
 
-- Python 3.7+
+- [uv](https://docs.astral.sh/uv/) (Recomendado para la gestión de Python y dependencias)
+- Python 3.10+ (gestionado automáticamente por uv)
 - Dependencias principales: `scrapling`, `playwright`, `rich`, `tqdm`.
 
 ## Instalación
 
-1. Instala las dependencias necesarias:
+1. Instala las dependencias y prepara el entorno con `uv`:
    ```bash
-   pip install -r requirements.txt
+   uv sync
    ```
 
 2. Instala los navegadores para Playwright (requerido por scrapling):
    ```bash
-   playwright install
+   uv run playwright install
    ```
 
 ## Estructura del Proyecto
@@ -40,10 +41,10 @@ Este proyecto es un scraper avanzado y robusto diseñado para extraer publicacio
 
 ## Uso
 
-Simplemente ejecuta el script principal:
+Simplemente ejecuta el script principal usando `uv`:
 
 ```bash
-python scraper.py
+uv run scraper.py
 ```
 
 El scraper iniciará una sesión con interfaz visual en la terminal, navegará por las páginas de forma automática y gestionará las descargas de forma inteligente.
